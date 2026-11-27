@@ -3,15 +3,12 @@ import datetime
 from getpass import getpass
 
 # --- Ask the credentials
-USER = input('Please insert your username: ')
-print("And your password")
-PASS = getpass()
-
+# --- Ask the credentials
+TOKEN = input('Please insert your token: ')
 
 c = Client(
-    address="polytope-test.wcp.cscs.ch",
-    username=USER,
-    password=PASS,
+    address="https://api.svc.cscs.ch/cw/alpsb/v1",
+    user_key=TOKEN,
 )
 
 target="/capstor/scratch/cscs/rlorenz/ecmwf-polytope/grib/era5.2t.202501010000.grib"

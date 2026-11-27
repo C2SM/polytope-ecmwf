@@ -8,15 +8,12 @@ from cdo import Cdo
 cdo = Cdo()
 
 # --- Ask the credentials
-USER = input('Please insert your username: ')
-print("And your password")
-PASS = getpass()
-
+# --- Ask the credentials
+TOKEN = input('Please insert your token: ')
 
 c = Client(
-    address="polytope-test.wcp.cscs.ch",
-    username=USER,
-    password=PASS,
+    address="https://api.svc.cscs.ch/cw/alpsb/v1",
+    user_key=TOKEN,
 )
 
 home_directory = Path.home()

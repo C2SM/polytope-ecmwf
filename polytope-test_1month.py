@@ -4,20 +4,17 @@ import datetime
 from getpass import getpass
 
 # --- Ask the credentials
-USER = input('Please insert your username: ')
-print("And your password")
-PASS = getpass()
+TOKEN = input('Please insert your token: ')
+
+c = Client(
+    address="https://api.svc.cscs.ch/cw/alpsb/v1",
+    user_key=TOKEN,
+)
 
 
 home_directory = Path.home()
 output_path = home_directory / "scratch" / "ecmwf-polytope" / "grib"
 print(f"Output path: {output_path}")
-
-c = Client(
-    address="polytope-test.wcp.cscs.ch",
-    username=USER,
-    password=PASS,
-)
 
 years = ["2025"]
 months = ["04", "05", "06"]
